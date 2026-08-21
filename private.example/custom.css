@@ -1,0 +1,8 @@
+/* Example personal overlay — copy private.example/ to private/ to activate.
+   private/ is gitignored, so your personal styling never ships with the repo. */
+:root {
+  --accent: #818cf8;
+}
+header .logo {
+  border-radius: 50%;
+}

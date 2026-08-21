@@ -1,0 +1,10 @@
+# dependencies
+node_modules/
+
+# personal instance layer — never ships with the open-source repo
+data/
+private/
+
+# misc
+*.log
+.DS_Store

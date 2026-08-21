@@ -1,0 +1,16 @@
+{
+  "name": "claude-work-manager",
+  "version": "0.1.0",
+  "description": "Self-hosted dashboard to run and manage concurrent Claude Code sessions across git worktrees, with localhost preview widgets.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
