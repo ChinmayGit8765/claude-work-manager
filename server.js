@@ -141,8 +141,10 @@ app.put('/api/settings', (req, res) => {
 
 // ---- projects --------------------------------------------------------------
 app.post('/api/projects', async (req, res) => {
-  const p = path.resolve(req.body.path || '');
-  if (!(await gitlib.isGitRepo(p))) return res.status(400).json({ error: 'Not a git repository: ' + p });
+  const input = path.resolve(req.body.path || '');
+  if (!(await gitlib.isGitRepo(input))) return res.status(400).json({ error: 'Not a git repository: ' + input });
+  // Always store the repo root, even if the user pointed at a subdirectory.
+  const p = await gitlib.repoRoot(input);
   if (store.state.projects.some(x => path.resolve(x.path) === p)) {
     return res.status(400).json({ error: 'Project already added' });
   }
